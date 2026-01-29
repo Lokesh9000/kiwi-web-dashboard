@@ -1,0 +1,27 @@
+[package]
+name = "kiwi-measurements"
+version = "0.1.1"
+authors = ["Sunip K. Mukherjee <sunipkmukherjee@gmail.com>"]
+edition = "2024"
+description = "Package for representing measurements from various sensors on the Kiwi mainboard."
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+
+[dependencies]
+crc16 = "0.4"
+
+# IMPORTANT: remove heapless "defmt" feature on host builds
+heapless = { version = "0.9", default-features = false, features = ["serde"] }
+
+# Keep these optional; they won't compile unless the feature is enabled
+defmt = { version = "1.0", optional = true }
+serde = { version = "1.0", features = ["derive"], optional = true }
+
+[features]
+default = []
+# If someone ever enables defmt intentionally, it will also enable heapless/defmt.
+defmt = ["dep:defmt", "heapless/defmt"]
+serde = ["dep:serde"]
+
+[dev-dependencies]
+serde_json = "1.0"

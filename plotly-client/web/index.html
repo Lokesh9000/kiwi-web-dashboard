@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kiwi Sensor Dashboard</title>
+
+  <link rel="stylesheet" href="/style.css" />
+
+  <script src="https://cdn.plot.ly/plotly-3.1.0.min.js" charset="utf-8"></script>
+
+  <!-- Excel export (SheetJS) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <script src="/plot.js" defer></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="titleBlock">
+      <h1>Kiwi Multi-Sensor Dashboard</h1>
+      <div id="statusBadge" class="badge badge-live">Live</div>
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbarGroup">
+        <label for="streamSelect"><b>Stream</b></label>
+        <select id="streamSelect">
+          <option value="ALL">All</option>
+          <option value="Accel">Accel</option>
+          <option value="Gyro">Gyro</option>
+          <option value="Mag">Mag</option>
+        </select>
+      </div>
+
+      <div class="toolbarGroup">
+        <button id="pauseBtn" class="btn btn-outline">Pause</button>
+        <button id="resumeBtn" class="btn btn-primary">Resume</button>
+      </div>
+
+      <div class="toolbarGroup">
+        <button class="btn btn-primary" onclick="downloadXLSX()">Download Excel (.xlsx)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ACCEL -->
+    <section class="card">
+      <div class="cardHeader">
+        <div>
+          <h2>Accelerometer</h2>
+          <div class="toggles">
+            <label><input type="checkbox" data-sensor="Accel" data-trace="0" checked /> X</label>
+            <label><input type="checkbox" data-sensor="Accel" data-trace="1" checked /> Y</label>
+            <label><input type="checkbox" data-sensor="Accel" data-trace="2" checked /> Z</label>
+            <label><input type="checkbox" data-sensor="Accel" data-trace="3" checked /> Mag</label>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn btn-record" onclick="startRecording('Accel')">Record</button>
+          <button class="btn btn-stop" onclick="stopRecording('Accel')">Stop</button>
+          <button class="btn btn-download" onclick="downloadCSV('Accel')">CSV</button>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div id="Accel-xyz" class="plot"></div>
+        <div id="Accel-theta" class="plot"></div>
+        <div id="Accel-phi" class="plot"></div>
+      </div>
+    </section>
+
+    <!-- GYRO -->
+    <section class="card">
+      <div class="cardHeader">
+        <div>
+          <h2>Gyroscope</h2>
+          <div class="toggles">
+            <label><input type="checkbox" data-sensor="Gyro" data-trace="0" checked /> X</label>
+            <label><input type="checkbox" data-sensor="Gyro" data-trace="1" checked /> Y</label>
+            <label><input type="checkbox" data-sensor="Gyro" data-trace="2" checked /> Z</label>
+            <label><input type="checkbox" data-sensor="Gyro" data-trace="3" checked /> Mag</label>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn btn-record" onclick="startRecording('Gyro')">Record</button>
+          <button class="btn btn-stop" onclick="stopRecording('Gyro')">Stop</button>
+          <button class="btn btn-download" onclick="downloadCSV('Gyro')">CSV</button>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div id="Gyro-xyz" class="plot"></div>
+        <div id="Gyro-theta" class="plot"></div>
+        <div id="Gyro-phi" class="plot"></div>
+      </div>
+    </section>
+
+    <!-- MAG -->
+    <section class="card">
+      <div class="cardHeader">
+        <div>
+          <h2>Magnetometer</h2>
+          <div class="toggles">
+            <label><input type="checkbox" data-sensor="Mag" data-trace="0" checked /> X</label>
+            <label><input type="checkbox" data-sensor="Mag" data-trace="1" checked /> Y</label>
+            <label><input type="checkbox" data-sensor="Mag" data-trace="2" checked /> Z</label>
+            <label><input type="checkbox" data-sensor="Mag" data-trace="3" checked /> Mag</label>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn btn-record" onclick="startRecording('Mag')">Record</button>
+          <button class="btn btn-stop" onclick="stopRecording('Mag')">Stop</button>
+          <button class="btn btn-download" onclick="downloadCSV('Mag')">CSV</button>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div id="Mag-xyz" class="plot"></div>
+        <div id="Mag-theta" class="plot"></div>
+        <div id="Mag-phi" class="plot"></div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

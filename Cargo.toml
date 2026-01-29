@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+members = ["udp-dummy-server", "plotly-client"]
+default-members = ["udp-dummy-server"]
+
+[workspace.dependencies]
+kiwi-measurements = { version = "0.1" }
+
+[patch.crates-io]
+kiwi-measurements = { path = "vendor/kiwi-measurements" }
